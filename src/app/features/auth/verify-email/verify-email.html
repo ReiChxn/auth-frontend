@@ -1,1 +1,62 @@
-<p>verify-email works!</p>
+<div class="verification-container">
+  <div class="verification-card">
+
+    <h1>Email Verification</h1>
+
+    @if (loading()) {
+      <div class="spinner"></div>
+      <p>Verifying your email address...</p>
+    } @else {
+
+      @if (success()) {
+        <div class="success-icon">✓</div>
+        <h2>Email Verified!</h2>
+        <p class="success">{{ message() }}</p>
+      } @else {
+
+        @if (hasToken()) {
+          <div class="error-icon">✕</div>
+          <h2>Verification Failed</h2>
+          <p class="error">{{ message() }}</p>
+        }
+
+        <h2>Resend Verification Email</h2>
+
+        <p>Enter your registered email address.</p>
+
+        <form (submit)="resendVerification($event, emailInput.value)">
+
+          <input
+            #emailInput
+            type="email"
+            placeholder="Enter your email"
+            class="email-input"
+            required
+          />
+
+          <button
+            type="submit"
+            class="resend-button"
+            [disabled]="resendLoading()"
+          >
+            {{ resendLoading() ? 'Sending...' : 'Resend Verification Email' }}
+          </button>
+
+        </form>
+
+        @if (resendMessage()) {
+          <p [class]="resendSuccess() ? 'success' : 'error'">
+            {{ resendMessage() }}
+          </p>
+        }
+
+      }
+
+      <a routerLink="/auth/login" class="login-button">
+        Back to Login
+      </a>
+
+    }
+
+  </div>
+</div>

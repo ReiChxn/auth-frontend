@@ -1,0 +1,25 @@
+.resend-link {
+  text-align: center;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #444444;
+}
+
+.resend-link p {
+  color: #aaaaaa;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.resend-link a {
+  color: #659bea;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.resend-link a:hover {
+  color: #90baff;
+  text-decoration: underline;
+}

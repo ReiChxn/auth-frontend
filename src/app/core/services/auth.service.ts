@@ -139,6 +139,18 @@ export class AuthService {
        );
    }
 
+   resendVerification(email: string): Observable<{ message: string }> {
+    return this.http.post<ApiResponse<null>>(
+        `${this.apiUrl}/auth/resend-verification`,
+        { email }
+    ).pipe(
+        map(response => ({
+            message: response.message ||
+                'If an unverified account exists, a verification email has been sent.'
+        }))
+    );
+}
+
 
    forgotPassword(email: string): Observable<{ message: string }> {
        return this.http.post<ApiResponse<null>>(
