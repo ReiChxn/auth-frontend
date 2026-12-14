@@ -1,4 +1,3 @@
-
 <div class="auth-container">
   <div class="auth-card">
     <h1>Welcome Back</h1>
@@ -78,13 +77,15 @@
       Don't have an account?
       <a routerLink="/auth/register" class="link">Sign up</a>
     </p>
-  </div>
 
+    <!-- Resend Verification Email -->
     <div class="resend-link">
-    <p>Didn't receive a verification email?</p>
+      <p>Didn't receive a verification email?</p>
 
-    <a href="/auth/verify-email">
-      Resend Verification Email
-    </a>
+      <a routerLink="/auth/verify-email" class="link">
+        Resend Verification Email
+      </a>
+    </div>
+
   </div>
 </div>
