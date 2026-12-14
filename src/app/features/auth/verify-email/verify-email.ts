@@ -62,9 +62,11 @@ export class VerifyEmail implements OnInit {
     this.resendSuccess.set(false);
 
     this.authService.resendVerification(email.trim()).subscribe({
-      next: (response) => {
+      next: () => {
         this.resendSuccess.set(true);
-        this.resendMessage.set(response.message);
+        this.resendMessage.set(
+          'Verification email requested successfully. Please check your inbox.'
+        );
         this.resendLoading.set(false);
       },
       error: (error) => {
